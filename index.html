@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>БЕТОН — квартиры в новостройках</title>
+<meta name="description" content="Квартиры в новостройках от застройщика. Студии, 1–3 комнатные. Ипотека от 4%. Без комиссии.">
+<meta name="theme-color" content="#0d0d0d">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%230d0d0d'/><rect x='3' y='3' width='10' height='10' fill='%23f2f2f2'/></svg>">
+<meta property="og:title" content="БЕТОН — квартиры в новостройках">
+<meta property="og:description" content="Квартиры от застройщика. Ипотека от 4%. Без комиссии.">
+<meta property="og:type" content="website">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0d0d0d; --fg:#f2f2f2; --mut:#8a8a8a; --line:#2a2a2a; --acc:#e8ff00;
+}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  background:var(--bg);color:var(--fg);
+  font:16px/1.5 ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  letter-spacing:.02em;overflow-x:hidden
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+h1,h2,h3{text-transform:uppercase;font-weight:800;line-height:.95;letter-spacing:-.01em}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-weight:800;font-size:20px;letter-spacing:.15em}
+.logo span{color:var(--acc)}
+nav{display:flex;gap:24px;font-size:13px;text-transform:uppercase;color:var(--mut)}
+nav a:hover,nav a:focus-visible{color:var(--acc)}
+.tel{font-size:14px;font-weight:700;white-space:nowrap}
+@media(max-width:800px){nav{display:none}}
+
+/* hero */
+.hero{border-bottom:1px solid var(--line);padding:80px 0 56px}
+.hero h1{font-size:clamp(38px,9vw,104px)}
+.hero h1 em{font-style:normal;color:var(--acc)}
+.hero p{margin-top:24px;max-width:52ch;color:var(--mut);font-size:15px}
+.cta{display:inline-block;margin-top:32px;background:var(--acc);color:#000;
+  padding:18px 40px;font-weight:800;text-transform:uppercase;font-size:14px;
+  border:0;cursor:pointer;transition:transform .12s ease}
+.cta:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--fg)}
+
+/* facts */
+.facts{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
+.fact{padding:32px 20px;border-right:1px solid var(--line)}
+.fact:last-child{border-right:0}
+.fact b{display:block;font-size:clamp(28px,4vw,44px);font-weight:800;color:var(--acc)}
+.fact span{font-size:12px;text-transform:uppercase;color:var(--mut)}
+@media(max-width:700px){.facts{grid-template-columns:1fr 1fr}
+.fact:nth-child(2n){border-right:0}.fact{border-bottom:1px solid var(--line)}}
+
+/* section */
+section{padding:72px 0;border-bottom:1px solid var(--line)}
+.st{font-size:clamp(28px,5vw,52px);margin-bottom:8px}
+.sd{color:var(--mut);font-size:14px;margin-bottom:40px}
+
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.card{background:var(--bg);padding:28px;display:flex;flex-direction:column;gap:14px}
+.card:hover{background:#141414}
+.tag{font-size:11px;text-transform:uppercase;color:var(--acc);letter-spacing:.15em}
+.card h3{font-size:24px}
+.spec{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:13px;color:var(--mut)}
+.price{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);font-size:22px;font-weight:800}
+.price small{display:block;font-size:11px;font-weight:400;color:var(--mut);text-transform:uppercase}
+.btn-o{border:1px solid var(--fg);padding:12px;text-align:center;font-size:12px;
+  text-transform:uppercase;font-weight:700;cursor:pointer;background:none;color:var(--fg)}
+.btn-o:hover{background:var(--fg);color:#000}
+
+/* steps */
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.step{background:var(--bg);padding:28px}
+.step::before{counter-increment:s;content:"0" counter(s);display:block;font-size:40px;font-weight:800;color:var(--line);margin-bottom:12px}
+.step h3{font-size:16px;margin-bottom:8px}
+.step p{font-size:13px;color:var(--mut)}
+
+/* form */
+.formwrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+@media(max-width:800px){.formwrap{grid-template-columns:1fr;gap:32px}}
+form{display:flex;flex-direction:column;gap:14px}
+input{background:transparent;border:1px solid var(--line);color:var(--fg);
+  padding:16px;font:inherit;font-size:14px;width:100%}
+input:focus{outline:0;border-color:var(--acc)}
+.note{font-size:11px;color:var(--mut)}
+.ok{color:var(--acc);font-size:13px}
+
+footer{padding:40px 0;font-size:12px;color:var(--mut);display:flex;
+  justify-content:space-between;flex-wrap:wrap;gap:16px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap hd">
+    <a href="#" class="logo">БЕТОН<span>.</span></a>
+    <nav>
+      <a href="#flats">Квартиры</a>
+      <a href="#how">Покупка</a>
+      <a href="#contact">Контакты</a>
+    </nav>
+    <a class="tel" href="tel:+74950000000">+7 495 000-00-00</a>
+  </div>
+</header>
+
+<main>
+<div class="hero">
+  <div class="wrap">
+    <h1>Квартиры<br>в новостройках<br><em>от застройщика</em></h1>
+    <p>Прямые продажи. Без комиссии и посредников. Сдача корпусов — 2026–2027. Ипотека от 4% годовых, рассрочка без процентов.</p>
+    <a class="cta" href="#contact">Подобрать квартиру</a>
+  </div>
+</div>
+
+<div class="facts">
+  <div class="fact"><b>12</b><span>жилых комплексов</span></div>
+  <div class="fact"><b>430+</b><span>квартир в продаже</span></div>
+  <div class="fact"><b>4%</b><span>ставка по ипотеке</span></div>
+  <div class="fact"><b>0₽</b><span>комиссия агентства</span></div>
+</div>
+
+<section id="flats">
+  <div class="wrap">
+    <h2 class="st">Квартиры</h2>
+    <p class="sd">Актуальные предложения. Цены указаны без учёта скидок.</p>
+    <div class="grid">
+
+      <article class="card">
+        <span class="tag">ЖК Северный / корп. 3</span>
+        <h3>Студия</h3>
+        <div class="spec"><span>27 м²</span><span>8 этаж</span><span>2026 IV кв.</span></div>
+        <div class="price">4 900 000 ₽<small>от 21 400 ₽ / мес</small></div>
+        <button class="btn-o" data-flat="Студия 27 м², ЖК Северный">Забронировать</button>
+      </article>
+
+      <article class="card">
+        <span class="tag">ЖК Северный / корп. 1</span>
+        <h3>1-комнатная</h3>
+        <div class="spec"><span>38 м²</span><span>12 этаж</span><span>2026 II кв.</span></div>
+        <div class="price">6 350 000 ₽<small>от 27 700 ₽ / мес</small></div>
+        <button class="btn-o" data-flat="1-комнатная 38 м², ЖК Северный">Забронировать</button>
+      </article>
+
+      <article class="card">
+        <span class="tag">ЖК Гранит / корп. 2</span>
+        <h3>2-комнатная</h3>
+        <div class="spec"><span>54 м²</span><span>5 этаж</span><span>2027 I кв.</span></div>
+        <div class="price">8 700 000 ₽<small>от 37 900 ₽ / мес</small></div>
+        <button class="btn-o" data-flat="2-комнатная 54 м², ЖК Гранит">Забронировать</button>
+      </article>
+
+      <article class="card">
+        <span class="tag">ЖК Гранит / корп. 4</span>
+        <h3>2-комнатная евро</h3>
+        <div class="spec"><span>61 м²</span><span>16 этаж</span><span>2027 I кв.</span></div>
+        <div class="price">9 850 000 ₽<small>от 42 900 ₽ / мес</small></div>
+        <button class="btn-o" data-flat="2-комнатная евро 61 м², ЖК Гранит">Забронировать</button>
+      </article>
+
+      <article class="card">
+        <span class="tag">ЖК Монолит / корп. 1</span>
+        <h3>3-комнатная</h3>
+        <div class="spec"><span>78 м²</span><span>9 этаж</span><span>2027 III кв.</span></div>
+        <div class="price">12 400 000 ₽<small>от 54 000 ₽ / мес</small></div>
+        <button class="btn-o" data-flat="3-комнатная 78 м², ЖК Монолит">Забронировать</button>
+      </article>
+
+      <article class="card">
+        <span class="tag">ЖК Монолит / пентхаус</span>
+        <h3>4-комнатная</h3>
+        <div class="spec"><span>112 м²</span><span>24 этаж</span><span>2027 III кв.</span></div>
+        <div class="price">19 900 000 ₽<small>от 86 600 ₽ / мес</small></div>
+        <button class="btn-o" data-flat="4-комнатная 112 м², ЖК Монолит">Забронировать</button>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <h2 class="st">Как купить</h2>
+    <p class="sd">Четыре шага. Сделка через эскроу-счёт по 214-ФЗ.</p>
+    <div class="steps">
+      <div class="step"><h3>Заявка</h3><p>Оставляете номер — менеджер перезванивает в течение 15 минут.</p></div>
+      <div class="step"><h3>Подбор</h3><p>Показываем свободные планировки, этажи и виды из окон.</p></div>
+      <div class="step"><h3>Ипотека</h3><p>Подаём заявку сразу в 8 банков. Одобрение за 1 день.</p></div>
+      <div class="step"><h3>Сделка</h3><p>ДДУ, эскроу-счёт, регистрация в Росреестре. Онлайн или в офисе.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap formwrap">
+    <div>
+      <h2 class="st">Оставить заявку</h2>
+      <p class="sd">Перезвоним и пришлём подборку квартир с ценами и планировками.</p>
+      <p class="note">Отдел продаж: <a href="tel:+74950000000">+7 495 000-00-00</a><br>
+      Ежедневно 09:00 — 21:00<br>
+      Москва, ул. Промышленная, 1</p>
+    </div>
+    <form id="f" novalidate>
+      <input type="text" name="name" placeholder="ИМЯ" required autocomplete="name">
+      <input type="tel" name="phone" placeholder="ТЕЛЕФОН" required autocomplete="tel" inputmode="tel">
+      <input type="text" name="flat" id="flat" placeholder="ИНТЕРЕСУЕТ (НЕОБЯЗАТЕЛЬНО)">
+      <button class="cta" type="submit">Отправить</button>
+      <p class="note">Нажимая кнопку, вы соглашаетесь с политикой обработки персональных данных.</p>
+      <p class="ok" id="ok" hidden>Заявка принята. Перезвоним в течение 15 минут.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="wrap">
+  <span>© 2026 БЕТОН. Застройщик.</span>
+  <span>Проектные декларации на наш.дом.рф</span>
+</footer>
+
+<script>
+document.querySelectorAll('[data-flat]').forEach(function(b){
+  b.addEventListener('click',function(){
+    document.getElementById('flat').value=b.dataset.flat;
+    document.getElementById('contact').scrollIntoView();
+  });
+});
+document.getElementById('f').addEventListener('submit',function(e){
+  e.preventDefault();
+  var n=this.name.value.trim(),p=this.phone.value.trim();
+  if(!n||p.replace(/\D/g,'').length<10){alert('Укажите имя и телефон');return;}
+  // TODO: отправка на бэкенд
+  document.getElementById('ok').hidden=false;
+  this.reset();
+});
+</script>
+</body>
+</html>
